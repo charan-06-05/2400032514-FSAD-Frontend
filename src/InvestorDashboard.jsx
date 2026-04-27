@@ -44,7 +44,7 @@ const InvestorDashboard = ({ userRole }) => {
   const [investing, setInvesting] = useState({}); 
 
   const inbox = messages.filter((m) => m.to === "investor");
-  const portfolioValue = totalDto?.totalAmount ?? portfolio.reduce((s, p) => s + (p.amount ?? 0), 0);
+  const portfolioValue = totalDto?.totalActiveAmount ?? portfolio.reduce((s, p) => s + (p.amount ?? 0), 0);
 
   
   const loadPortfolio = useCallback(async () => {
@@ -137,13 +137,13 @@ const InvestorDashboard = ({ userRole }) => {
       title: "Amount (₹)", dataIndex: "amount", key: "amount",
       render: (v) => v != null ? `₹${Number(v).toLocaleString()}` : "—",
     },
-    { title: "Type", dataIndex: "investmentType", key: "investmentType", width: 100 },
+    { title: "Type", dataIndex: "type", key: "type", width: 100 },
     {
       title: "Status", dataIndex: "status", key: "status", width: 100,
       render: (v) => <Tag color={statusColour[v] ?? "default"}>{v ?? "—"}</Tag>,
     },
     {
-      title: "Date", dataIndex: "investmentDate", key: "investmentDate", width: 110,
+      title: "Date", dataIndex: "date", key: "date", width: 110,
       render: (v) => v ? new Date(v).toLocaleDateString() : "—",
     },
     {

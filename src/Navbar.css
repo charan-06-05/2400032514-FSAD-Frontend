@@ -1,91 +1,152 @@
+/* ============================================================
+   NAVBAR — Frosted Glass Dark Fintech Style
+   ============================================================ */
+
+/* ─── NAVBAR SHELL ─── */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+  height: 60px;
+  background: rgba(8, 13, 26, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(99,102,241,0.15);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* ─── INNER LAYOUT ─── */
 .navbar-inner {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-6);
+  height: 100%;
+  padding: 0 var(--space-6);
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-.navbar-brand {
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--color-primary);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-
-.navbar-brand:hover {
-  color: var(--color-accent);
-}
-
-.navbar-right {
-  display: flex;
   align-items: center;
   gap: var(--space-4);
 }
 
+/* ─── BRAND LOGO ─── */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: var(--font-extrabold);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #f1f5f9 0%, #a5b4fc 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-brand::before {
+  content: '◈';
+  font-size: 18px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse-glow 3s ease-in-out infinite;
+  display: none; /* Hide text icon, keep brand name clean */
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;
+}
+
+/* ─── RIGHT SIDE ─── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ─── NAV LINKS ─── */
 .navbar-link {
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: var(--color-text-muted);
-  padding: var(--space-2) var(--space-3);
+  color: rgba(148, 163, 184, 0.9);
+  padding: 6px 12px;
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: color 0.2s, background 0.2s;
+  transition: var(--transition-fast);
+  position: relative;
 }
 
 .navbar-link:hover {
-  color: var(--color-accent);
-  background: var(--color-surface-alt);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .navbar-link--active {
-  color: var(--color-accent);
+  color: var(--accent-light);
+  background: rgba(99, 102, 241, 0.12);
 }
 
+.navbar-link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 16px; height: 2px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+}
+
+/* ─── ROLE BADGE ─── */
 .navbar-role {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--text-xs);
-  font-weight: var(--font-medium);
-  color: var(--color-text-subtle);
-  padding: var(--space-1) var(--space-2);
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-sm);
+  font-weight: var(--font-semibold);
+  color: var(--accent-light);
+  padding: 3px 10px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.30);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
+/* ─── LOGOUT BUTTON ─── */
 .navbar-btn {
-  padding: var(--space-2) var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
   font-family: inherit;
-  color: var(--color-text-muted);
-  background: transparent;
-  border: 1px solid var(--color-border);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: var(--transition);
+  letter-spacing: 0.01em;
 }
 
 .navbar-btn:hover {
-  color: var(--color-danger);
-  border-color: var(--color-danger);
-  background: rgba(220, 38, 38, 0.05);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.12);
 }
 
-@media (max-width: 640px) {
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
   .navbar-inner {
-    padding: var(--space-3) var(--space-4);
+    padding: 0 var(--space-4);
   }
 
   .navbar-brand {
@@ -97,6 +158,22 @@
   }
 
   .navbar-link {
+    display: none; /* Hide nav links on mobile, rely on mobile drawer */
+  }
+
+  .navbar-role {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+
+  .navbar-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-role {
     display: none;
   }
 }

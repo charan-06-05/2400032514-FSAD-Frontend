@@ -1,52 +1,217 @@
-* {
+/* ============================================================
+   MUTUALFUND IQ — GLOBAL DESIGN SYSTEM
+   Theme: Fintech Deep Dark (Navy + Indigo + Glassmorphism)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── CSS CUSTOM PROPERTIES ─── */
+:root {
+  /* Background layers */
+  --bg-base:        #080d1a;
+  --bg-surface:     #0f172a;
+  --bg-elevated:    #1a2540;
+  --bg-card:        rgba(255, 255, 255, 0.04);
+  --bg-card-hover:  rgba(255, 255, 255, 0.07);
+  --bg-glass:       rgba(15, 23, 42, 0.65);
+
+  /* Accent palette */
+  --accent:         #6366f1;
+  --accent-light:   #818cf8;
+  --accent-dark:    #4f46e5;
+  --accent-glow:    rgba(99, 102, 241, 0.25);
+  --accent-glow-lg: rgba(99, 102, 241, 0.15);
+  --violet:         #8b5cf6;
+  --cyan:           #06b6d4;
+
+  /* Semantic colours */
+  --success:        #22c55e;
+  --success-bg:     rgba(34, 197, 94, 0.12);
+  --warning:        #f59e0b;
+  --warning-bg:     rgba(245, 158, 11, 0.12);
+  --danger:         #ef4444;
+  --danger-bg:      rgba(239, 68, 68, 0.12);
+
+  /* Text */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-accent:    #a5b4fc;
+
+  /* Borders */
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-accent:  rgba(99, 102, 241, 0.40);
+  --border-hover:   rgba(255, 255, 255, 0.14);
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 24px var(--accent-glow), 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.06);
+
+  /* Radii */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Spacing scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Typography */
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   17px;
+  --text-xl:   20px;
+  --text-2xl:  24px;
+  --text-3xl:  30px;
+
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+  --font-extrabold:800;
+
+  /* Transitions */
+  --transition-fast: all 0.15s ease;
+  --transition:      all 0.25s ease;
+  --transition-slow: all 0.4s ease;
+
+  /* Legacy compat for styles.css */
+  --color-primary:       var(--text-primary);
+  --color-primary-light: var(--bg-elevated);
+  --color-accent:        var(--accent);
+  --color-accent-hover:  var(--accent-dark);
+  --color-surface:       var(--bg-card);
+  --color-surface-alt:   rgba(255,255,255,0.03);
+  --color-border:        var(--border);
+  --color-border-light:  rgba(255,255,255,0.05);
+  --color-text-muted:    var(--text-secondary);
+  --color-text-subtle:   var(--text-muted);
+  --color-danger:        var(--danger);
+  --shadow-sm:           var(--shadow-sm);
+  --shadow-md:           var(--shadow-md);
+  --radius-sm:           var(--radius-sm);
+  --radius-md:           var(--radius-md);
+  --radius-lg:           var(--radius-lg);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
+html, body, #root {
   min-height: 100%;
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #1e293b;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
+/* ─── KEYFRAME ANIMATIONS ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 16px var(--accent-glow); }
+  50%       { box-shadow: 0 0 32px var(--accent-glow), 0 0 8px var(--accent-glow-lg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── MESH BACKGROUND ─── */
 .app-gradient-bg,
 .app-dashboard-layout {
   min-height: 100vh;
-  background-color: #f5f7fb;
+  background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 0% 0%, rgba(148, 163, 184, 0.18) 0, transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(148, 163, 184, 0.12) 0, transparent 55%),
-    linear-gradient(135deg, #f5f7fb 0%, #e5e9f2 40%, #f9fafb 100%);
+    radial-gradient(ellipse at 0% 0%,   rgba(99, 102, 241, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 100%,rgba(6, 182, 212, 0.06)  0%, transparent 50%),
+    linear-gradient(180deg, #080d1a 0%, #0d1528 40%, #0a1020 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
-
+/* ─── AUTH BACKGROUND ─── */
 .fintech-auth-bg {
   position: relative;
   min-height: 100vh;
-  background-color: #0f172a;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 10%, rgba(6, 182, 212, 0.08)  0%, transparent 40%),
+    linear-gradient(135deg, #060b18 0%, #0f172a 50%, #060b18 100%);
+  background-attachment: fixed;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  overflow: hidden;
 }
 
-.fintech-auth-bg::before {
-  content: "";
+/* Animated orb accents */
+.fintech-auth-bg::before,
+.fintech-auth-bg::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%);
-  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.fintech-auth-bg::before {
+  width: 500px; height: 500px;
+  top: -150px; left: -100px;
+  background: radial-gradient(circle, rgba(99,102,241,0.10) 0%, transparent 70%);
+}
+.fintech-auth-bg::after {
+  width: 400px; height: 400px;
+  bottom: -100px; right: -80px;
+  background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%);
+  animation-delay: -4s;
 }
 
 .fintech-auth-bg > * {
@@ -54,79 +219,478 @@ body {
   z-index: 1;
 }
 
+/* ─── AUTH CARD ─── */
 .fintech-auth-card.ant-card {
-  background: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 16px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.80) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(99, 102, 241, 0.25) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.60),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  animation: fadeInUp 0.5s ease both;
 }
 
+.fintech-auth-card .ant-card-body {
+  background: transparent !important;
+}
 
-
+/* ─── DASHBOARD LAYOUT ─── */
 .app-dashboard-content {
-  padding: 24px 20px 40px;
+  padding: 28px 24px 48px;
+  animation: fadeInUp 0.4s ease both;
 }
 
 .app-dashboard-inner {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
+}
+
+/* Dashboard header accent bar */
+.app-dashboard-inner > .ant-typography:first-child {
+  position: relative;
+  padding-left: 16px;
+}
+.app-dashboard-inner > .ant-typography:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--violet) 100%);
+  border-radius: var(--radius-full);
 }
 
 .app-dashboard-title {
   margin-bottom: 4px !important;
-  font-weight: 600 !important;
-  color: #0f172a !important;
-  letter-spacing: -0.02em;
+  font-weight: var(--font-bold) !important;
+  font-size: var(--text-2xl) !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #f1f5f9 0%, var(--text-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .app-dashboard-subtitle {
   display: block;
-  margin-bottom: 24px;
-  font-size: 14px;
+  margin-bottom: 28px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary) !important;
 }
 
 .app-dashboard-children {
   margin-top: 8px;
 }
 
-
+/* ─── FINTECH CARDS ─── */
 .ant-card.fintech-card,
 .ant-card.fintech-stat-card {
-  border-radius: 12px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: var(--radius-lg) !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+  overflow: hidden;
+}
+
+.ant-card.fintech-card::before,
+.ant-card.fintech-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .ant-card.fintech-card:hover,
 .ant-card.fintech-stat-card:hover {
-  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow) !important;
+  border-color: var(--border-accent) !important;
 }
 
-@media (max-width: 768px) {
-  .app-dashboard-content {
-    padding: 16px 12px 32px;
-  }
+/* Stat card top accent line */
+.ant-card.fintech-stat-card {
+  border-top: 2px solid var(--accent) !important;
+  padding-top: 2px;
 }
 
+.ant-card.fintech-stat-card .ant-statistic-title {
+  color: var(--text-secondary) !important;
+  font-size: var(--text-xs) !important;
+  font-weight: var(--font-semibold) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
 
+.ant-card.fintech-stat-card .ant-statistic-content {
+  color: var(--text-primary) !important;
+  font-weight: var(--font-bold) !important;
+  font-size: var(--text-2xl) !important;
+}
+
+/* Card title styling */
+.ant-card.fintech-card .ant-card-head {
+  border-bottom: 1px solid var(--border) !important;
+  background: transparent !important;
+  padding: 16px 20px !important;
+  min-height: auto !important;
+}
+
+.ant-card.fintech-card .ant-card-head-title {
+  font-size: var(--text-md) !important;
+  font-weight: var(--font-semibold) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-card.fintech-card .ant-card-body {
+  padding: 20px !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── ADMIN ACTION CARDS ─── */
 .admin-action-card.ant-card {
-  min-height: 80px;
+  min-height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%) !important;
+  border: 1px solid rgba(99,102,241,0.20) !important;
+  transition: var(--transition) !important;
+  position: relative;
+  overflow: hidden;
 }
+
+.admin-action-card.ant-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(99,102,241,0.08) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.admin-action-card.ant-card:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 20px var(--accent-glow), var(--shadow-md) !important;
+  transform: translateY(-4px) !important;
+}
+
+.admin-action-card.ant-card:hover::after {
+  opacity: 1;
+}
+
 .admin-action-card .ant-card-body {
   width: 100%;
   word-break: break-word;
+  position: relative;
+  z-index: 1;
 }
+
+/* ─── TABLES ─── */
+.ant-table {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(99,102,241,0.08) !important;
+  color: var(--text-secondary) !important;
+  font-size: var(--text-xs) !important;
+  font-weight: var(--font-semibold) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(99,102,241,0.06) !important;
+}
+
+.ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(255,255,255,0.02) !important;
+}
+
+.ant-table-tbody > tr:nth-child(even):hover > td {
+  background: rgba(99,102,241,0.06) !important;
+}
+
+/* ─── SCROLLBAR WRAPPER ─── */
 .admin-table-wrapper {
   overflow-x: auto;
   margin: 0 -1px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
+
+.admin-table-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+.admin-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: var(--radius-full);
+}
+
+/* ─── FORM ELEMENTS ─── */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-input-number,
+.ant-input-number-input {
+  background: rgba(255,255,255,0.05) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-md) !important;
+  transition: var(--transition) !important;
+}
+
+.ant-input::placeholder,
+.ant-input-number-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-select-selector:hover {
+  border-color: var(--border-hover) !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow) !important;
+}
+
+.ant-form-item-label > label {
+  color: var(--text-secondary) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: var(--font-medium) !important;
+}
+
+/* ─── BUTTONS ─── */
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 14px var(--accent-glow) !important;
+  font-weight: var(--font-semibold) !important;
+  letter-spacing: 0.01em;
+  transition: var(--transition) !important;
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%) !important;
+  box-shadow: 0 6px 20px rgba(99,102,241,0.40) !important;
+  transform: translateY(-1px);
+}
+
+.ant-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px var(--accent-glow) !important;
+}
+
+.ant-btn-default {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+  transition: var(--transition) !important;
+}
+
+.ant-btn-default:hover {
+  background: rgba(255,255,255,0.10) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn-dangerous {
+  background: var(--danger-bg) !important;
+  border-color: rgba(239,68,68,0.30) !important;
+  color: var(--danger) !important;
+}
+
+.ant-btn-dangerous:hover {
+  background: rgba(239,68,68,0.20) !important;
+  border-color: var(--danger) !important;
+}
+
+.ant-btn-link {
+  color: var(--accent-light) !important;
+}
+
+.ant-btn-link:hover {
+  color: var(--accent) !important;
+}
+
+/* ─── TAGS / BADGES ─── */
+.ant-tag-green {
+  background: var(--success-bg) !important;
+  border-color: rgba(34,197,94,0.25) !important;
+  color: var(--success) !important;
+}
+
+.ant-tag-orange {
+  background: var(--warning-bg) !important;
+  border-color: rgba(245,158,11,0.25) !important;
+  color: var(--warning) !important;
+}
+
+.ant-tag-default {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ─── MODALS ─── */
+.ant-modal-content {
+  background: #12213a !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.ant-modal-title {
+  color: var(--text-primary) !important;
+  font-weight: var(--font-semibold) !important;
+}
+
+.ant-modal-close {
+  color: var(--text-muted) !important;
+}
+
+.ant-modal-close:hover {
+  color: var(--text-primary) !important;
+  background: var(--bg-card-hover) !important;
+}
+
+/* ─── SELECT DROPDOWN ─── */
+.ant-select-dropdown {
+  background: #12213a !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.ant-select-item {
+  color: var(--text-secondary) !important;
+}
+
+.ant-select-item-option-active,
+.ant-select-item-option-selected {
+  background: rgba(99,102,241,0.12) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-select-arrow {
+  color: var(--text-muted) !important;
+}
+
+.ant-select-selection-placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+/* ─── PROGRESS BARS ─── */
+.ant-progress-bg {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--violet) 100%) !important;
+}
+
+.ant-progress-inner {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* ─── ALERTS ─── */
+.ant-alert-warning {
+  background: var(--warning-bg) !important;
+  border-color: rgba(245,158,11,0.25) !important;
+}
+
+.ant-alert-message {
+  color: var(--text-primary) !important;
+}
+
+.ant-alert-description {
+  color: var(--text-secondary) !important;
+}
+
+/* ─── SPINNER ─── */
+.ant-spin-dot-item {
+  background-color: var(--accent) !important;
+}
+
+/* ─── PAGINATION ─── */
+.ant-pagination-item {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+.ant-pagination-item a {
+  color: var(--text-secondary) !important;
+}
+
+.ant-pagination-item-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.ant-pagination-item-active a {
+  color: #fff !important;
+}
+
+/* ─── TYPOGRAPHY ─── */
+.ant-typography {
+  color: var(--text-primary) !important;
+}
+
+.ant-typography.ant-typography-secondary {
+  color: var(--text-secondary) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.02em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .app-dashboard-content {
+    padding: 20px 16px 40px;
+  }
+}
+
 @media (max-width: 576px) {
   .admin-action-card.ant-card {
     min-height: 72px;
+  }
+  .app-dashboard-content {
+    padding: 16px 12px 32px;
   }
 }

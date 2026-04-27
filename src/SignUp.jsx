@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, Form, Input, Select, Button, Typography, message } from "antd";
+import { Form, Input, Select, Button, Typography, message } from "antd";
 import { backgroundImages } from "./config/backgrounds";
 import { registerAPI } from "./config/api";
+import { UserOutlined, LockOutlined, MailOutlined, TeamOutlined } from "@ant-design/icons";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -37,69 +38,179 @@ const Signup = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: 32,
-        backgroundImage: `url(${backgroundImages.auth})`,
+        padding: "40px 16px",
+        backgroundImage: backgroundImages?.auth ? `url(${backgroundImages.auth})` : undefined,
       }}
     >
-      <Card
-        className="fintech-auth-card"
-        style={{ width: "100%", maxWidth: 420 }}
-        bodyStyle={{ padding: 40 }}
-      >
-        <Title level={3} style={{ textAlign: "center", marginBottom: 8, fontWeight: 600 }}>
-          Mutual Fund
-        </Title>
-        <Text type="secondary" style={{ display: "block", textAlign: "center", marginBottom: 28, fontSize: 14 }}>
-          Create your account
-        </Text>
+      {/* Glass Card */}
+      <div className="fintech-auth-card-custom">
 
+        {/* Brand Header */}
+        <div style={{ textAlign: "center", marginBottom: 32 }}>
+          <div className="fintech-auth-logo">◈</div>
+          <Title
+            level={3}
+            style={{
+              margin: "12px 0 6px",
+              fontWeight: 800,
+              fontSize: 26,
+              letterSpacing: "-0.03em",
+              background: "linear-gradient(135deg, #f1f5f9 0%, #a5b4fc 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
+            MutualFund IQ
+          </Title>
+          <Text style={{ color: "#64748b", fontSize: 14 }}>
+            Create your account
+          </Text>
+        </div>
+
+        {/* Form */}
         <Form form={form} layout="vertical" onFinish={handleSignup} requiredMark={false}>
-          <Form.Item name="name" label="Full name" rules={[{ required: true, message: "Enter your name" }]}>
-            <Input placeholder="Your name" size="large" autoComplete="name" />
+          <Form.Item
+            name="name"
+            label={<span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 500 }}>Full Name</span>}
+            rules={[{ required: true, message: "Enter your name" }]}
+          >
+            <Input
+              placeholder="Your full name"
+              size="large"
+              autoComplete="name"
+              prefix={<UserOutlined style={{ color: "#475569" }} />}
+              style={{ height: 46 }}
+            />
           </Form.Item>
+
           <Form.Item
             name="email"
-            label="Email"
+            label={<span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 500 }}>Email</span>}
             rules={[
               { required: true, message: "Enter email" },
               { type: "email", message: "Enter a valid email" },
             ]}
           >
-            <Input placeholder="you@example.com" size="large" autoComplete="email" />
+            <Input
+              placeholder="you@example.com"
+              size="large"
+              autoComplete="email"
+              prefix={<MailOutlined style={{ color: "#475569" }} />}
+              style={{ height: 46 }}
+            />
           </Form.Item>
+
           <Form.Item
             name="password"
-            label="Password"
+            label={<span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 500 }}>Password</span>}
             rules={[{ required: true, message: "Enter password" }]}
           >
-            <Input.Password placeholder="Password" size="large" />
+            <Input.Password
+              placeholder="Create a password"
+              size="large"
+              prefix={<LockOutlined style={{ color: "#475569" }} />}
+              style={{ height: 46 }}
+            />
           </Form.Item>
+
           <Form.Item
             name="role"
-            label="Role"
+            label={<span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 500 }}>Role</span>}
             rules={[{ required: true, message: "Select role" }]}
           >
-            <Select placeholder="Select role" size="large">
-              <Option value="admin">Admin</Option>
-              <Option value="analyst">Analyst</Option>
-              <Option value="advisor">Advisor</Option>
-              <Option value="investor">Investor</Option>
+            <Select
+              placeholder="Select your role"
+              size="large"
+              suffixIcon={<TeamOutlined style={{ color: "#475569" }} />}
+              style={{ height: 46 }}
+            >
+              <Option value="admin">🛡️ Admin</Option>
+              <Option value="analyst">📊 Analyst</Option>
+              <Option value="advisor">💼 Advisor</Option>
+              <Option value="investor">📈 Investor</Option>
             </Select>
           </Form.Item>
+
           <Form.Item style={{ marginBottom: 0, marginTop: 28 }}>
-            <Button type="primary" htmlType="submit" block size="large" style={{ height: 44 }} loading={submitting}>
-              Sign up
+            <Button
+              type="primary"
+              htmlType="submit"
+              block
+              size="large"
+              loading={submitting}
+              style={{ height: 48, borderRadius: 12, fontWeight: 600, fontSize: 15 }}
+            >
+              {submitting ? "Creating account…" : "Create Account →"}
             </Button>
           </Form.Item>
         </Form>
 
-        <Text type="secondary" style={{ display: "block", textAlign: "center", marginTop: 20 }}>
-          Already have an account?{" "}
-          <Button type="link" style={{ padding: 0 }} onClick={() => navigate("/login")}>
-            Sign in
-          </Button>
-        </Text>
-      </Card>
+        {/* Login link */}
+        <div style={{ textAlign: "center", marginTop: 24 }}>
+          <Text style={{ color: "#64748b", fontSize: 13 }}>
+            Already have an account?{" "}
+            <Button
+              type="link"
+              style={{ padding: 0, height: "auto", fontWeight: 600, color: "#a5b4fc", fontSize: 13 }}
+              onClick={() => navigate("/login")}
+            >
+              Sign in
+            </Button>
+          </Text>
+        </div>
+      </div>
+
+      {/* Inline styles for custom glass card */}
+      <style>{`
+        .fintech-auth-card-custom {
+          width: 100%;
+          max-width: 440px;
+          background: rgba(15, 23, 42, 0.80);
+          backdrop-filter: blur(28px) saturate(160%);
+          -webkit-backdrop-filter: blur(28px) saturate(160%);
+          border: 1px solid rgba(99, 102, 241, 0.22);
+          border-radius: 24px;
+          padding: 40px;
+          box-shadow:
+            0 40px 80px rgba(0, 0, 0, 0.60),
+            0 0 0 1px rgba(255, 255, 255, 0.04),
+            inset 0 1px 0 rgba(255, 255, 255, 0.07);
+          animation: fadeInUp 0.5s ease both;
+        }
+
+        .fintech-auth-logo {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 56px;
+          height: 56px;
+          border-radius: 16px;
+          font-size: 28px;
+          background: linear-gradient(135deg, rgba(99,102,241,0.20) 0%, rgba(139,92,246,0.15) 100%);
+          border: 1px solid rgba(99,102,241,0.30);
+          box-shadow: 0 0 24px rgba(99,102,241,0.20);
+          color: #818cf8;
+          animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-glow {
+          0%, 100% { box-shadow: 0 0 16px rgba(99,102,241,0.20); }
+          50%       { box-shadow: 0 0 32px rgba(99,102,241,0.40); }
+        }
+
+        @media (max-width: 480px) {
+          .fintech-auth-card-custom {
+            padding: 28px 20px;
+            border-radius: 20px;
+          }
+        }
+      `}</style>
     </div>
   );
 };
